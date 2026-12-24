@@ -35,8 +35,8 @@ All three are done, including the bonus map.
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [github.com/jonghwascript/art-gallery-website](https://github.com/jonghwascript/art-gallery-website)
+- Live Site URL: [jonghwascript.github.io/art-gallery-website](https://jonghwascript.github.io/art-gallery-website/)
 
 ## My process
 
