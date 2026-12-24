@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <title>Modern Art Gallery</title>
+</head>
+<body>
+  <main class="home">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <picture class="hero__media">
+          <source media="(width >= 1200px)" srcset="./assets/desktop/image-hero.jpg 1x, ./assets/desktop/image-hero@2x.jpg 2x">
+          <source media="(width >= 768px)" srcset="./assets/tablet/image-hero.jpg 1x, ./assets/tablet/image-hero@2x.jpg 2x">
+          <img src="./assets/mobile/image-hero.jpg" srcset="./assets/mobile/image-hero@2x.jpg 2x" alt="Two visitors looking at a large portrait painting in the gallery" width="540" height="800">
+        </picture>
+
+        <div class="hero__body">
+          <h1 class="hero__title text-preset-1" id="hero-title">Modern<br>Art Gallery</h1>
+          <div class="hero__content">
+            <p class="hero__desc text-body">
+              The arts in the collection of the Modern Art Gallery all started
+              from a spark of inspiration. Will these pieces inspire you? Visit
+              us and find out.
+            </p>
+            <a class="btn" href="./location.html">
+              <span class="btn__label text-preset-6">Our location</span>
+              <span class="btn__icon" aria-hidden="true"><img src="./assets/icon-arrow-right.svg" alt="" width="10" height="24"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <section class="gallery__row gallery__row--day" aria-labelledby="day-title">
+        <div class="gallery__text">
+          <h2 class="gallery__title text-preset-3" id="day-title">Your day at the gallery</h2>
+          <p class="gallery__desc text-body">
+            Wander through our distinct collections and find new insights about
+            our artists. Dive into the details of their creative process.
+          </p>
+        </div>
+        <picture class="gallery__media gallery__media--1">
+          <source media="(width >= 1200px)" srcset="./assets/desktop/image-grid-1.jpg 1x, ./assets/desktop/image-grid-1@2x.jpg 2x">
+          <source media="(width >= 768px)" srcset="./assets/tablet/image-grid-1.jpg 1x, ./assets/tablet/image-grid-1@2x.jpg 2x">
+          <img src="./assets/mobile/image-grid-1.jpg" srcset="./assets/mobile/image-grid-1@2x.jpg 2x" alt="Gallery hall with colourful paintings and a sculpture" width="635" height="400">
+        </picture>
+      </section>
+
+      <section class="gallery__row gallery__row--inspire" aria-labelledby="inspire-title">
+        <picture class="gallery__media gallery__media--2">
+          <source media="(width >= 1200px)" srcset="./assets/desktop/image-grid-2.jpg 1x, ./assets/desktop/image-grid-2@2x.jpg 2x">
+          <source media="(width >= 768px)" srcset="./assets/tablet/image-grid-2.jpg 1x, ./assets/tablet/image-grid-2@2x.jpg 2x">
+          <img src="./assets/mobile/image-grid-2.jpg" srcset="./assets/mobile/image-grid-2@2x.jpg 2x" alt="A wooden bench in front of a framed photograph" width="635" height="720">
+        </picture>
+        <div class="gallery__col">
+          <picture class="gallery__media gallery__media--3">
+            <source media="(width >= 1200px)" srcset="./assets/desktop/image-grid-3.jpg 1x, ./assets/desktop/image-grid-3@2x.jpg 2x">
+            <source media="(width >= 768px)" srcset="./assets/tablet/image-grid-3.jpg 1x, ./assets/tablet/image-grid-3@2x.jpg 2x">
+            <img src="./assets/mobile/image-grid-3.jpg" srcset="./assets/mobile/image-grid-3@2x.jpg 2x" alt="Visitors in a long, bright gallery corridor" width="445" height="313">
+          </picture>
+          <div class="gallery__card">
+            <h2 class="gallery__title text-preset-3" id="inspire-title">Come &amp; be inspired</h2>
+            <p class="gallery__desc text-body">
+              We’re excited to welcome you to our gallery and see how our collections
+              influence you.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <img class="footer__logo" src="./assets/logo-light.svg" alt="Modern Art Gallery" width="111" height="40">
+      <p class="footer__text text-preset-7">
+        The Modern Art Gallery is free to all visitors and open seven days a week
+        from 8am to 9pm. Find us at 99 King Street, Newport, USA.
+      </p>
+      <ul class="social" role="list">
+        <li><a class="social__link social__link--facebook" href="#" aria-label="Facebook"></a></li>
+        <li><a class="social__link social__link--instagram" href="#" aria-label="Instagram"></a></li>
+        <li><a class="social__link social__link--twitter" href="#" aria-label="Twitter"></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

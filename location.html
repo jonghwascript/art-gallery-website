@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <title>Our location | Modern Art Gallery</title>
+</head>
+<body>
+  <main class="location">
+    <!-- Map -->
+    <section class="map" aria-label="Map">
+      <picture class="map__media">
+        <source media="(width >= 1200px)" srcset="./assets/desktop/image-map.png 1x, ./assets/desktop/image-map@2x.png 2x">
+        <source media="(width >= 768px)" srcset="./assets/tablet/image-map.png 1x, ./assets/tablet/image-map@2x.png 2x">
+        <img src="./assets/mobile/image-map.png" srcset="./assets/mobile/image-map@2x.png 2x" alt="Map of Newport with a pin marking the gallery at 99 King Street" width="1440" height="600">
+      </picture>
+      <!-- 버튼은 화면 왼쪽 위에 보이므로 지도보다 먼저 포커스되도록 DOM에서도 앞에 둔다 (쌓임 순서는 z-index로 정함) -->
+      <a class="btn btn--back map__btn" href="./index.html">
+        <span class="btn__icon" aria-hidden="true"><img src="./assets/icon-arrow-left.svg" alt="" width="10" height="24"></span>
+        <span class="btn__label text-preset-6">Back to home</span>
+      </a>
+      <div class="map__canvas" id="map" role="region" aria-label="Interactive map showing the gallery at 99 King Street, Newport"></div>
+    </section>
+
+    <!-- Location info -->
+    <section class="info" aria-labelledby="info-title">
+      <div class="info__inner">
+        <h1 class="info__title text-preset-2" id="info-title">Our location</h1>
+        <div class="info__body">
+          <address class="info__address">
+            <p class="info__street text-preset-4">99 King Street</p>
+            <p class="text-body">Newport<br>RI 02840<br>United States of America</p>
+          </address>
+          <p class="text-body">
+            Our newly opened gallery is located near the Edward King House on 99 King Street,
+            the Modern Art Gallery is free to all visitors and open seven days a week from 8am to 9pm.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--gold">
+    <div class="footer__inner">
+      <img class="footer__logo" src="./assets/logo-dark.svg" alt="Modern Art Gallery" width="111" height="40">
+      <p class="footer__text text-preset-7">
+        The Modern Art Gallery is free to all visitors and open seven days a week
+        from 8am to 9pm. Find us at 99 King Street, Newport, USA.
+      </p>
+      <ul class="social" role="list">
+        <li><a class="social__link social__link--facebook" href="#" aria-label="Facebook"></a></li>
+        <li><a class="social__link social__link--instagram" href="#" aria-label="Instagram"></a></li>
+        <li><a class="social__link social__link--twitter" href="#" aria-label="Twitter"></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./js/map.js"></script>
+</body>
+</html>

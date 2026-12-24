@@ -1,0 +1,780 @@
+/* ==========================================================================
+   Art Gallery Website — Layout & Components
+   Figma: ✨ Designs (node 2:72)
+
+   Mobile-first: 기본 스타일 = 모바일, 큰 화면에서 값을 "추가"한다.
+     기본             mobile  (< 768px)
+     width >= 768px   tablet  (768px – 1199px)
+     width >= 1200px  desktop
+   ========================================================================== */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+address {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-grey-900);
+  background-color: var(--color-white);
+  /* 텍스트의 가장자리를 부드럽게 표현하는 안티앨리어싱(Anti-aliasing) 방식을 지정하는 비표준 CSS 속성 */
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+address {
+  font-style: normal;
+}
+
+ul[role="list"] {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Body text: preset-7 (mobile / tablet) → preset-5 (desktop) */
+.text-body {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-light);
+  font-size: var(--text-preset-7-size);
+  line-height: var(--text-preset-7-line-height);
+}
+
+/* ==========================================================================
+   Button
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  min-width: 260px;   /* 고정값이 아니라 최솟값: 글자가 커지면 버튼도 함께 커진다 */
+  min-height: 72px;
+  max-width: 100%;    /* 화면보다 넓어지지 않게 → 넘치면 라벨이 줄바꿈 */
+  color: var(--color-white);
+  outline: 4px solid transparent;
+  outline-offset: 3px;
+}
+
+/*
+ * 기본 크기에서 라벨은 .btn의 최솟값(260 × 72px)에 맞춰 늘어난다 (폭: flex:1 → 260 - 56 = 204px).
+ * 그래서 대칭 padding만으로는 중앙 정렬이 보장되지 않는다.
+ *  - 가로: 글자가 204 - 64 = 140px보다 좁으면 남는 공간이 오른쪽으로 몰림
+ *  - 세로: 24 + 20(20px × line-height 1) + 24 = 68px → 남는 4px가 아래로 몰림
+ * → align-items / justify-content 가 남는 공간을 양쪽에 나눠 중앙에 둔다.
+ * padding은 글자와 가장자리 사이의 "최소 여백" 역할 (Figma Text 프레임 24px / 32px).
+ * 글자가 커지면 padding이 유지된 채 버튼이 커지고, 화면 폭을 넘으면 줄바꿈된다.
+ */
+.btn__label {
+  display: flex;            /* 안쪽 글자를 flex 항목으로 만듦 → 아래 정렬 속성이 동작 */
+  flex: 1;                  /* 버튼에서 아이콘 칸(56px)을 뺀 나머지 폭을 모두 차지 */
+  align-items: center;      /* 세로 중앙 */
+  justify-content: center;  /* 가로 중앙 */
+  padding: var(--spacing-300) var(--spacing-400); /* 최소 여백 24px / 32px */
+  background-color: var(--color-grey-900);
+  text-align: center;       /* 줄바꿈될 때 각 줄도 가운데 */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/*
+ * 아이콘 칸: 56 × 72px 고정 상자 안에 화살표 SVG(10 × 24px)를 중앙에 둔다.
+ * padding 없이 정렬 속성만으로 중앙 정렬
+ *  - 가로: 56 - 10 = 46px → 좌우 23px씩
+ *  - 세로: 72 - 24 = 48px → 위아래 24px씩
+ * 좌/우 위치는 CSS가 아니라 HTML 순서로 정한다
+ * (Our location: 라벨 → 아이콘 / Back to home: 아이콘 → 라벨).
+ */
+.btn__icon {
+  display: flex;            /* 안쪽 <img>를 flex 항목으로 만듦 → 아래 정렬 속성이 동작 */
+  flex: 0 0 56px;           /* grow 0, shrink 0, basis 56px → 항상 56px 고정 */
+  align-items: center;      /* 세로 중앙 */
+  justify-content: center;  /* 가로 중앙 */
+  background-color: var(--color-gold-500);   /* 기본: 금색 (hover 시 grey-900로 반전) */
+  transition: background-color 0.2s ease;    /* hover 색 전환을 부드럽게 */
+}
+
+/*
+ * hover: 금색 바탕에 흰 글자는 대비 2.5:1로 큰 텍스트 기준(3:1)에도 못 미친다.
+ * → 글자를 grey-900으로 바꿔 약 7.3:1 (WCAG 1.4.3)
+ */
+.btn:hover .btn__label {
+  background-color: var(--color-gold-500);
+  color: var(--color-grey-900);
+}
+
+.btn:hover .btn__icon {
+  background-color: var(--color-grey-900);
+}
+
+/*
+ * 포커스 링: 흰 링(box-shadow 3px, outline-offset 자리를 채움) + grey-900 링(outline 4px).
+ * 금색 한 겹은 흰 바탕에서 2.5:1이라 기준(3:1, WCAG 1.4.11)에 못 미친다.
+ * 두 겹이면 밝은 바탕(흰 페이지·지도)에서는 검은 링이, 어두운 바탕(사진)에서는
+ * 흰 링이 보인다. 고대비 모드에서는 box-shadow가 사라지고 아래 forced-colors 규칙이 대신한다.
+ */
+.btn:focus-visible {
+  outline-color: var(--color-grey-900);
+  box-shadow: 0 0 0 3px var(--color-white);
+}
+
+/* ==========================================================================
+   Home — Hero
+   ========================================================================== */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding-bottom: 100px;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+}
+
+.hero__media {
+  width: 100%;
+  height: 240px;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-400);
+  width: calc(100% - 32px);
+  margin-inline: auto;
+}
+
+/* 설명 + 버튼 묶음: 모바일/태블릿에서는 .hero__body의 간격을 그대로 이어받는다 */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: inherit;
+}
+
+.hero__title {
+  color: var(--color-grey-900);
+}
+
+.hero__desc {
+  color: var(--color-grey-700);
+}
+
+/* ==========================================================================
+   Home — Gallery
+   ========================================================================== */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  width: calc(100% - 32px);
+  margin-inline: auto;
+}
+
+.gallery__row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 모바일은 이미지 → 텍스트 순서 (HTML은 텍스트 → 이미지) */
+.gallery__row--day {
+  flex-direction: column-reverse;
+  gap: var(--spacing-300);
+}
+
+.gallery__row--inspire {
+  gap: var(--spacing-200);
+}
+
+.gallery__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.gallery__desc {
+  color: var(--color-grey-700);
+}
+
+.gallery__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__media--1 {
+  height: 320px;
+}
+
+.gallery__media--2 {
+  height: 480px;
+}
+
+.gallery__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.gallery__media--3 {
+  height: 200px;
+}
+
+.gallery__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-300);
+  padding: var(--spacing-600) var(--spacing-300);
+  background-color: var(--color-grey-900);
+}
+
+.gallery__card,
+.gallery__card .gallery__desc {
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Location — Map
+   ========================================================================== */
+.map {
+  position: relative;
+  height: 550px;
+}
+
+.map__media,
+.map__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.map__media img {
+  object-fit: cover;
+}
+
+.map__btn {
+  position: absolute;
+  z-index: 1000; /* above Leaflet panes & controls */
+  top: var(--spacing-125);
+  left: var(--spacing-125);
+}
+
+/* Leaflet canvas sits over the static image; image stays as no-JS fallback */
+.map__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  background-color: var(--color-grey-700);
+  font-family: var(--font-body);
+}
+
+.map--interactive .map__canvas {
+  display: block;
+}
+
+.map--interactive .map__media {
+  visibility: hidden;
+}
+
+/* greyscale tiles to match the design */
+.map__canvas .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.map__canvas .leaflet-bar {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.map__canvas .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-grey-700);
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+  font-size: 20px;
+  line-height: 40px;
+}
+
+.map__canvas .leaflet-bar a:hover,
+.map__canvas .leaflet-bar a:focus-visible {
+  background-color: var(--color-gold-500);
+  color: var(--color-white);
+}
+
+.map__canvas .leaflet-popup-content-wrapper,
+.map__canvas .leaflet-popup-tip {
+  border-radius: 0;
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+}
+
+.map__canvas .leaflet-popup-content {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.map__canvas .leaflet-popup-close-button {
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Location — Info
+   ========================================================================== */
+.info {
+  background-color: var(--color-grey-900);
+  color: var(--color-white);
+}
+
+.info__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-600);
+  padding: var(--spacing-1000) var(--spacing-200);
+}
+
+.info__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+
+.info__address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-250);
+}
+
+.info__street {
+  color: var(--color-gold-500);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  --footer-bg: var(--color-grey-900);
+  --footer-fg: var(--color-white);
+  --social-hover: var(--color-gold-500);
+  --focus-ring: var(--color-gold-500);
+  --footer-pad-inline: var(--spacing-500);
+
+  background-color: var(--footer-bg);
+  color: var(--footer-fg);
+}
+
+.footer--gold {
+  --footer-bg: var(--color-gold-500);
+  --footer-fg: var(--color-grey-900);
+  --social-hover: var(--color-white);
+  --focus-ring: var(--color-grey-900);
+  --footer-pad-inline: var(--spacing-200); /* Figma: 모바일 Location 푸터만 16px */
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  /*
+   * 자식이 가로로 늘어나지 않고 내용 폭만 차지하게 한다.
+   * 지금은 빠져도 화면이 같다 (로고는 width 고정, 문단은 원래 전체 폭,
+   * .social은 상자만 넓어지고 아이콘은 왼쪽 그대로).
+   * 남겨 둔 이유: .social에 배경·테두리 등을 넣으면 stretch일 때
+   * 그 상자가 전체 폭으로 그려지므로, 미리 내용 폭(100px)으로 묶어 둔다.
+   * 태블릿 이상은 grid(align-items: start)라 이 값은 모바일에만 쓰인다.
+   */
+  align-items: flex-start;
+  gap: var(--spacing-500);
+  padding: var(--spacing-600) var(--footer-pad-inline);
+}
+
+.footer__logo {
+  width: 110px;
+  height: 40px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-250);
+}
+
+/*
+ * 아이콘을 <img>나 background-image가 아니라 "배경색 + mask"로 그린다.
+ *  - <img>·background-image로 넣은 SVG는 CSS로 색을 바꿀 수 없다.
+ *  - mask는 SVG 모양을 스텐실로만 쓰고, 보이는 색은 background-color가 정한다.
+ * 그래서 SVG 파일 하나로
+ *  - 검은 푸터에서는 흰색, 금색 푸터(.footer--gold)에서는 grey-900 (--footer-fg)
+ *  - hover 시 색 전환(--social-hover)과 transition
+ * 을 모두 CSS 변수만으로 처리한다.
+ * (인라인 <svg> + currentColor도 가능하지만, 페이지마다 SVG 마크업을 반복해야 한다.)
+ * 주의: 고대비 모드에서는 배경색이 덮여 아이콘이 사라지므로
+ *       아래 forced-colors 블록에서 푸터 색을 유지한다.
+ */
+.social__link {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--footer-fg);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  transition: background-color 0.2s ease;
+}
+
+.social__link--facebook { --icon: url("../assets/icon-facebook.svg"); }
+.social__link--instagram { --icon: url("../assets/icon-instagram.svg"); }
+.social__link--twitter { --icon: url("../assets/icon-twitter.svg"); }
+
+.social__link:hover {
+  background-color: var(--social-hover);
+}
+
+/* mask clips the element itself, so the focus ring sits on the <li> */
+.social li {
+  display: flex;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+}
+
+.social li:has(.social__link:focus-visible) {
+  outline-color: var(--focus-ring);
+}
+
+.social__link:focus-visible {
+  outline: none;
+}
+
+/*
+ * 고대비 모드 (Windows forced-colors)
+ * - 브라우저가 배경색을 시스템 색으로 덮어쓴다. 그러면
+ *   · mask 아이콘(색 = background-color)이 사라지고
+ *   · 로고 <img>는 색이 안 바뀌어 배경에 묻힌다
+ *     (검은 배경 + logo-dark, 흰 배경 + logo-light)
+ *   → 푸터는 forced-color-adjust: none 으로 디자인 색을 그대로 유지한다.
+ *     흰 글자/grey-900 바탕, grey-900 글자/gold-500 바탕 모두 대비가 충분하다.
+ * - 투명(transparent) outline도 이 모드에서는 보이는 색으로 바뀌어 항상 테두리가 그려진다
+ *   → 평소엔 outline을 없애고 키보드 포커스일 때만 Highlight 색으로 표시
+ */
+@media (forced-colors: active) {   /* OS 고대비 모드가 켜졌을 때만 적용 */
+  /* 푸터와 그 자식(로고, 텍스트, 소셜 아이콘)은 시스템 색으로 바꾸지 않고 원래 색 유지 */
+  .footer {
+    forced-color-adjust: none;
+  }
+
+  /* 평소의 투명 outline이 이 모드에서 항상 보이므로 아예 제거 */
+  .btn,
+  .social li {
+    outline-style: none;
+  }
+
+  /* 키보드 포커스일 때만 테두리를 다시 그린다 */
+  .btn:focus-visible,
+  .social li:has(.social__link:focus-visible) {
+    outline-style: solid;       /* 굵기·간격(4px / 3px, 3px / 3px)은 기본 규칙 값 그대로 */
+    outline-color: Highlight;   /* 사용자가 OS에서 고른 강조색 (시스템 색 키워드) */
+  }
+}
+
+/* ==========================================================================
+   Tablet (width >= 768px)
+   ========================================================================== */
+@media (width >= 768px) {
+  .home {
+    gap: 120px;
+    padding-bottom: 120px;
+  }
+
+  /* Hero: 이미지(왼쪽) + 텍스트(오른쪽), 텍스트가 이미지 위로 48px 겹침 */
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .hero__media {
+    flex: 0 0 57%;
+    width: auto;
+    height: 700px;
+    margin-right: -48px;
+  }
+
+  .hero__body {
+    flex: 0 1 339px;
+    gap: var(--spacing-600);
+    width: auto;
+    margin-inline: 0 auto;
+    padding-right: var(--spacing-500);
+    box-sizing: content-box;
+  }
+
+  /* Gallery: 2열 */
+  .gallery {
+    gap: var(--spacing-150);
+    width: calc(100% - 79px);
+  }
+
+  .gallery__row,
+  .gallery__row--day {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .gallery__text {
+    width: 32.4%;
+  }
+
+  .gallery__media--1,
+  .gallery__media--2 {
+    width: 57.8%;
+  }
+
+  .gallery__media--1 {
+    height: 400px;
+  }
+
+  .gallery__media--2 {
+    height: 720px;
+  }
+
+  .gallery__col {
+    gap: var(--spacing-150);
+    width: 40.6%;
+  }
+
+  .gallery__media--3 {
+    height: 313px;
+  }
+
+  .gallery__card {
+    height: 396px;
+    padding: var(--spacing-1000) var(--spacing-400);
+  }
+
+  /* Map */
+  .map {
+    height: 600px;
+  }
+
+  .map__btn {
+    top: var(--spacing-200);
+    left: 39px;
+  }
+
+  /* Info: 제목(왼쪽) + 주소(오른쪽) */
+  .info__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-500);
+    padding: var(--spacing-1000) var(--spacing-500);
+  }
+
+  .info__title {
+    width: 223px;
+  }
+
+  .info__body {
+    width: 398px;
+  }
+
+  /* Footer: 로고 | 텍스트 | 아이콘 */
+  .footer--gold {
+    --footer-pad-inline: var(--spacing-500);
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 110px 276px 1fr;
+    column-gap: var(--spacing-800);
+    align-items: start;
+    min-height: 208px;
+  }
+
+  .social {
+    justify-self: end;
+  }
+}
+
+/* ==========================================================================
+   Desktop (width >= 1200px)
+   콘텐츠 폭이 1110px 고정이라 1200px 이상에서만 적용한다.
+   1024px에서 데스크톱 레이아웃을 쓰면 가로 스크롤이 생긴다.
+   ========================================================================== */
+@media (width >= 1200px) {
+  .text-body {
+    font-size: var(--text-preset-5-size);
+    line-height: var(--text-preset-5-line-height);
+  }
+
+  .home {
+    gap: 180px;
+    padding-bottom: 180px;
+  }
+
+  /*
+   * Hero: 사진만 absolute(배경 레이어), 글자는 flex로 배치한다.
+   * 글자가 커져도 요소끼리 겹치지 않고, 필요하면 히어로가 800px보다 길어진다.
+   */
+
+  /* black panel: from the viewport edge to 285px into the container */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc((100% - 1110px) / 2 + 285px);
+    background-color: var(--color-grey-900);
+  }
+
+  .hero__inner {
+    display: block;
+    width: 1110px;
+    margin-inline: auto;
+  }
+
+  /* 사진: 글자 뒤 레이어. 히어로가 길어지면 함께 늘어난다 */
+  .hero__media {
+    position: absolute;
+    top: 0;
+    left: 286px;
+    width: 540px;
+    height: 100%;
+    margin-right: 0;
+  }
+
+  /* 제목(왼쪽) | 설명 + 버튼(오른쪽). position: relative → 사진 위에 그려진다 */
+  .hero__body {
+    position: relative;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    width: auto;
+    min-height: 800px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero__title {
+    flex: 0 0 515px;
+    margin-top: 190px;
+    /* white over the black panel, grey-900 over the photo */
+    background: linear-gradient(
+      90deg,
+      var(--color-white) 285px,
+      var(--color-grey-900) 285px
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* 설명 + 버튼 묶음을 세로 중앙에 (Figma: 255px ~ 546px, 800px의 가운데) */
+  .hero__content {
+    flex: 0 0 350px;
+    align-self: center;
+    gap: var(--spacing-800);
+    padding-block: var(--spacing-400); /* 글자가 커져도 위아래 최소 여백 */
+  }
+
+  /* Gallery */
+  .gallery {
+    gap: var(--spacing-400);
+    width: 1110px;
+  }
+
+  .gallery__text {
+    gap: var(--spacing-400);
+    width: 350px;
+  }
+
+  .gallery__media--1,
+  .gallery__media--2 {
+    width: 635px;
+  }
+
+  .gallery__col {
+    gap: var(--spacing-400);
+    width: 445px;
+  }
+
+  .gallery__card {
+    gap: var(--spacing-400);
+    height: 377px;
+    padding: var(--spacing-800) var(--spacing-600);
+  }
+
+  /* Map */
+  .map__btn {
+    left: calc(50% - 564px);
+  }
+
+  /* Info */
+  .info__inner {
+    width: 1110px;
+    margin-inline: auto;
+    padding: 130px 0;
+  }
+
+  .info__title {
+    width: 350px;
+  }
+
+  .info__body {
+    gap: var(--spacing-400);
+    width: 540px;
+  }
+
+  .info__address {
+    gap: var(--spacing-300);
+  }
+
+  /* Footer */
+  .footer__inner {
+    grid-template-columns: 160px 430px 1fr;
+    column-gap: 140px;
+    width: 1110px;
+    min-height: 244px;
+    margin-inline: auto;
+    padding: var(--spacing-1000) 0;
+  }
+
+  .footer__logo {
+    width: 160px;
+    height: 58px;
+  }
+}
