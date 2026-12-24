@@ -1,102 +1,142 @@
-# Frontend Mentor - Art gallery website
+# Frontend Mentor - Art gallery website solution
 
-![Design preview for the Art gallery website coding challenge](./preview.jpg)
+This is a solution to the [Art gallery website challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/art-gallery-website-yVdrZlxyA). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML and CSS.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this art gallery website and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for each page depending on their device's screen size
 - See hover states for all interactive elements throughout the site
 - **Bonus**: Use [Leaflet JS](https://leafletjs.com/) to create an interactive location map with custom location pin
 
-### Want some support on the challenge?
+All three are done, including the bonus map.
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### Screenshot
 
-## Where to find everything
+![Desktop view of the home page](./screenshot.jpg)
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share the Figma design file with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+### Links
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. We provide 1x and 2x sizes for each image. You can choose how to use them based on different screen sizes and resolutions. We've provided an image of the map with the location pin, but you can use the `icon-location.svg` asset if you're doing the bonus challenge.
+- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+## My process
 
-## Using AI coding assistants
+### Built with
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- Semantic HTML5 markup
+- CSS custom properties (design tokens taken from the Figma design system)
+- Flexbox
+- CSS Grid
+- Mobile-first workflow (breakpoints at 768px and 1200px)
+- `<picture>` with 1x / 2x sources for each screen size
+- [Leaflet](https://leafletjs.com/) 1.9.4 with [OpenStreetMap](https://www.openstreetmap.org/) tiles
+- [Google Fonts](https://fonts.google.com/) - Big Shoulders Display and Outfit
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+No framework and no build step: open `index.html` through any static server.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### What I learned
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+**Size buttons with minimums, not fixed values.**
+A fixed `width` and `height` looked right in the design but broke as soon as the label grew (text-only zoom, translation, a longer label). Minimums keep the design size and let the button grow when it has to.
 
-## Building your project
+```css
+.btn {
+  display: inline-flex;
+  min-width: 260px;
+  min-height: 72px;
+  max-width: 100%; /* never wider than the screen: the label wraps instead */
+}
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**Lay out overlapping designs with flexbox where possible.**
+The desktop hero first used absolute `top` / `left` values copied from Figma, so a longer description could run into the button. Now only the photo is absolute (it sits behind the text), and the text is a flex row: the title on the left, and the description and button grouped and centered on the right.
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+**Recolor one SVG with `mask`.**
+An SVG in `<img>` or `background-image` can't be recolored with CSS. Using the SVG as a mask and painting it with `background-color` lets one file be white on the dark footer, dark on the gold footer, and change color on hover.
 
-## Deploying your project
+```css
+.social__link {
+  background-color: var(--footer-fg);
+  mask: var(--icon) center / contain no-repeat;
+}
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+The catch: Windows high-contrast mode overrides background colors, so the icons vanish. The footer opts out with `forced-color-adjust: none`.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**Check accessibility against a checklist, not by feel.**
+Going through [The A11Y Project checklist](https://www.a11yproject.com/checklist/) found problems I had missed:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+- White text on the gold hover color is about 2.5:1, below the 3:1 minimum for large text. The hover label is now dark (about 7.3:1).
+- A gold focus ring on a white page is also about 2.5:1. The focus ring now has two layers (white and dark), so it shows on light and dark backgrounds.
+- On the location page the "Back to home" button is shown first but was reached last with the keyboard, after every map control. It now comes before the map in the HTML.
+- Both pages had the same `<title>`.
 
-## Create a custom `README.md`
+**Respect "reduce motion" in third-party code too.**
+Leaflet has options for zoom and fade animations, but popup auto-pan and keyboard panning call `map.panBy()`, which always animates. Wrapping `panBy` on this one map turns that off when the user asks for less motion:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+```js
+var animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+if (!animate) {
+  var panBy = map.panBy;
+  map.panBy = function (offset, options) {
+    return panBy.call(this, offset, L.extend({}, options, { animate: false }));
+  };
+}
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### Continued development
 
-## Submitting your solution
+- Use `rem` for font sizes so text follows the browser's default font size setting, not only page zoom.
+- Make the social icons easier to tap: a 44px link around the 20px icon.
+- Test with a real screen reader and in Windows high-contrast mode, especially the desktop hero title (`background-clip: text` with a transparent text color).
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### Useful resources
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- [The A11Y Project - Checklist](https://www.a11yproject.com/checklist/) - A short WCAG checklist I used to review the finished pages.
+- [WCAG 2.2 Understanding documents](https://www.w3.org/WAI/WCAG22/Understanding/) - Explain what each rule means, for example non-text contrast for focus rings.
+- [Leaflet documentation](https://leafletjs.com/reference.html) - Map options, markers and popups.
+- [MDN - mask](https://developer.mozilla.org/en-US/docs/Web/CSS/mask) - How to recolor SVG icons with CSS.
+- [MDN - forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors) - How high-contrast mode changes colors.
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+### AI Collaboration
 
-## Sharing your solution
+I used [Claude Code](https://claude.com/claude-code) in VS Code as a reviewer and pair programmer.
 
-There are multiple places you can share your solution:
+- **Layout review**: it pointed out that the fixed button size and the absolute desktop hero would break with larger text, then refactored both. It measured element positions in the browser before and after, so the default layout stayed the same as the design.
+- **Code comments**: it wrote comments explaining why some lines stay even though they change nothing today, and why the icons use `mask`.
+- **Accessibility review**: it checked the code against the A11Y Project checklist, calculated color contrast, and fixed the issues it found (listed above).
+- **Git and docs**: it split the work into commits with Conventional Commit messages, took the screenshot, and drafted this README.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+What worked well: asking "why" about a single line usually led to a better fix, not just an explanation. What to watch: some things it could not check itself, such as the reduced-motion setting and high-contrast mode, so I still need to test them by hand.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+## Author
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- Website - [Add your name here](https://www.your-site.com)
+- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- Twitter - [@yourusername](https://www.twitter.com/yourusername)
 
-## Got feedback for us?
+## Acknowledgments
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- [Frontend Mentor](https://www.frontendmentor.io) for the design and assets.
+- [Leaflet](https://leafletjs.com/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) for the map.
+- [The A11Y Project](https://www.a11yproject.com/) for the accessibility checklist.
