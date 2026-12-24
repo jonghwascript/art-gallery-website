@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Design Tokens — Art Gallery Website
+   Source: Figma "🎨 Design System" page (node 2:70)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Outfit:wght@300&display=swap");
+
+:root {
+  /* ---------- Color ---------- */
+  /* Neutral */
+  --color-grey-900: #151515;
+  --color-grey-700: #444444;
+  --color-white: #ffffff;
+  /* Folksy Gold */
+  --color-gold-500: #d5966c;
+
+  /* ---------- Font family ---------- */
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-body: "Outfit", sans-serif;
+
+  /* ---------- Font weight ---------- */
+  --font-weight-light: 300;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* ---------- Text presets (mobile-first: 기본 = mobile) ---------- */
+  /* Text Preset 1 — Big Shoulders Display Black */
+  --text-preset-1-size: 60px;
+  --text-preset-1-line-height: 0.9;
+  --text-preset-1-letter-spacing: 0;
+
+  /* Text Preset 2 — Big Shoulders Display Black */
+  --text-preset-2-size: 55px;
+  --text-preset-2-line-height: 0.9;
+  --text-preset-2-letter-spacing: 0;
+
+  /* Text Preset 3 — Big Shoulders Display Black */
+  --text-preset-3-size: 50px;
+  --text-preset-3-line-height: 0.9;
+  --text-preset-3-letter-spacing: 0;
+
+  /* Text Preset 4 — Big Shoulders Display Black */
+  --text-preset-4-size: 36px;
+  --text-preset-4-line-height: 1;
+  --text-preset-4-letter-spacing: 0;
+
+  /* Text Preset 5 — Outfit Light */
+  --text-preset-5-size: 22px;
+  --text-preset-5-line-height: 1.4;
+  --text-preset-5-letter-spacing: 0;
+
+  /* Text Preset 6 — Big Shoulders Display ExtraBold */
+  --text-preset-6-size: 20px;
+  --text-preset-6-line-height: 1;
+  --text-preset-6-letter-spacing: 3.64px;
+
+  /* Text Preset 7 — Outfit Light */
+  --text-preset-7-size: 18px;
+  --text-preset-7-line-height: 1.4;
+  --text-preset-7-letter-spacing: 0;
+
+  /* ---------- Spacing ---------- */
+  --spacing-0: 0;
+  --spacing-025: 2px;
+  --spacing-050: 4px;
+  --spacing-075: 6px;
+  --spacing-100: 8px;
+  --spacing-125: 10px;
+  --spacing-150: 12px;
+  --spacing-200: 16px;
+  --spacing-250: 20px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-800: 64px;
+  --spacing-1000: 80px;
+  --spacing-1600: 128px; /* Figma 변수에만 존재 (스타일 가이드 표에는 없음) */
+
+  /* ---------- Radius ---------- */
+  --radius-0: 0;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+}
+
+/* ---------- Text presets (tablet) ---------- */
+@media (width >= 768px) {
+  :root {
+    --text-preset-1-size: 70px;
+  }
+}
+
+/* ---------- Text presets (desktop) ---------- */
+@media (width >= 1200px) {
+  :root {
+    --text-preset-1-size: 96px;
+    --text-preset-2-size: 70px;
+    --text-preset-2-line-height: 1;
+    --text-preset-3-size: 60px;
+    --text-preset-3-line-height: 1;
+  }
+}
+
+/* ==========================================================================
+   Text preset utility classes
+   ========================================================================== */
+.text-preset-1,
+.text-preset-2,
+.text-preset-3,
+.text-preset-4 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+}
+
+.text-preset-1 {
+  font-size: var(--text-preset-1-size);
+  line-height: var(--text-preset-1-line-height);
+  letter-spacing: var(--text-preset-1-letter-spacing);
+}
+
+.text-preset-2 {
+  font-size: var(--text-preset-2-size);
+  line-height: var(--text-preset-2-line-height);
+  letter-spacing: var(--text-preset-2-letter-spacing);
+}
+
+.text-preset-3 {
+  font-size: var(--text-preset-3-size);
+  line-height: var(--text-preset-3-line-height);
+  letter-spacing: var(--text-preset-3-letter-spacing);
+}
+
+.text-preset-4 {
+  font-size: var(--text-preset-4-size);
+  line-height: var(--text-preset-4-line-height);
+  letter-spacing: var(--text-preset-4-letter-spacing);
+}
+
+.text-preset-5 {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-light);
+  font-size: var(--text-preset-5-size);
+  line-height: var(--text-preset-5-line-height);
+  letter-spacing: var(--text-preset-5-letter-spacing);
+}
+
+.text-preset-6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--text-preset-6-size);
+  line-height: var(--text-preset-6-line-height);
+  letter-spacing: var(--text-preset-6-letter-spacing);
+  text-transform: uppercase;
+}
+
+.text-preset-7 {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-light);
+  font-size: var(--text-preset-7-size);
+  line-height: var(--text-preset-7-line-height);
+  letter-spacing: var(--text-preset-7-letter-spacing);
+}
